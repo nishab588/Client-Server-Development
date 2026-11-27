@@ -1,22 +1,19 @@
-# Example Python Code to Insert a Document 
+# MongoDB CRUD and aggregation module for the
+# Grazioso Salvare Animal Rescue Dashboard.
+#
+# Provides reusable database operations and aggregation
+# functionality for animal shelter data analysis.
 
 from pymongo import MongoClient 
-from bson.objectid import ObjectId 
 
-class AnimalShelter(object): 
-    """ CRUD operations for Animal collection in MongoDB """ 
+class AnimalShelter(object):
+    """CRUD and aggregation operations for animal shelter records in MongoDB.""" 
 
     def __init__(self, username, password): 
-        # Initializing the MongoClient. This helps to access the MongoDB 
-        # databases and collections. This is hard-wired to use the aac 
-        # database, the animals collection, and the aac user. 
-        # 
-        # You must edit the password below for your environment. 
-        # 
-        # Connection Variables 
-        # 
-        USER = username 
-        PASS = password 
+
+        # Database connection settings.
+        USER = username
+        PASS = password
         HOST = 'localhost' 
         PORT = 27017 
         DB = 'aac' 
@@ -36,9 +33,7 @@ class AnimalShelter(object):
         self.database = self.client['%s' % (DB)] 
         self.collection = self.database['%s' % (COL)] 
 
-    # Create a method to return the next available record number for use in the create method
-            
-    # Complete this create method to implement the C in CRUD.
+    # Method to implement the C in CRUD.
     def create(self, data):
         try:
             if data is not None:
@@ -61,6 +56,19 @@ class AnimalShelter(object):
         except Exception as e:
             print("An error occurred while reading data:", e)
             return []
+
+    # Method to execute MongoDB aggregation pipelines for data analysis.
+    def aggregate(self, pipeline):
+        try:
+            if not isinstance(pipeline, list):
+                raise ValueError("Aggregation pipeline must be a list.")
+
+            result = self.collection.aggregate(pipeline)
+            return list(result)
+
+        except Exception as e:
+            print("An error occurred while executing aggregation:", e)
+            raise
     
     # Method to implement the U in CRUD.
     def update(self, query, update_data):
