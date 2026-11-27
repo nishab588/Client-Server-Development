@@ -1,0 +1,19 @@
+# Database credentials
+.env
+
+# Python virtual environment
+.venv/
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# IDE configuration files
+.idea/
+.vscode/
+
+# macOS system files
+.DS_Store
